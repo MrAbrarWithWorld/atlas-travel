@@ -90,11 +90,6 @@ const WORK = [
     cta: 'Visit Atlas News',
   },
   {
-    kind: 'Our product',
-    title: 'Einstein',
-    text: 'Our own AI assistant, built and run in-house. It handles research, drafting, scheduling and follow-up, so a small studio can do the work of a much bigger team.',
-  },
-  {
     kind: 'Client work · Bangladesh',
     title: 'Glowmiie Bop',
     text: 'A full online store for a beauty brand in Bangladesh: product catalogue, online ordering, order tracking and an admin panel the owner runs herself.',
@@ -114,12 +109,6 @@ const WORK = [
     text: 'A website for a handmade products brand in Bangladesh, with a product showcase built around the maker\'s own photos and prices.',
     href: 'https://demo.bunonkathabd.getatlas.ca',
     cta: 'Visit the site',
-  },
-  {
-    kind: 'Client work · Dubai',
-    title: 'Desert Rise Real Estate',
-    text: 'Website and digital base for a Dubai real estate firm, built to present listings and enquiries professionally.',
-    note: 'Demo available on request',
   },
 ];
 
@@ -294,14 +283,13 @@ export default function HomePage() {
               have a look at what we could build for you.
             </p>
             <div className={styles.workGrid}>
-              {WORK.map(({ kind, title, text, href, cta, note }, i) => {
+              {WORK.map(({ kind, title, text, href, cta }, i) => {
                 const inner = (
                   <>
                     <span className={styles.workKind}>{kind}</span>
                     <h3>{title}</h3>
                     <p>{text}</p>
                     {href && cta && <span className={styles.more}>{cta} →</span>}
-                    {!href && note && <span className={styles.more}>{note}</span>}
                   </>
                 );
                 const fxProps = { 'data-reveal': '', style: { '--d': `${(i % 3) * 90}ms` } as CSSProperties };
