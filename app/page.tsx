@@ -80,6 +80,49 @@ const NICHES = [
   { Icon: Briefcase, title: 'Agencies & freelancers', text: 'Automations you can offer to your own clients.', href: '/for/agencies' },
 ];
 
+
+const WORK = [
+  {
+    kind: 'Our product',
+    title: 'Atlas News',
+    text: 'A global news and magazine platform publishing across 16 categories and 15 languages, with AI-assisted summaries and reader accounts.',
+    href: 'https://news.getatlas.ca',
+    cta: 'Visit Atlas News',
+  },
+  {
+    kind: 'Our product',
+    title: 'Einstein',
+    text: 'Our own AI assistant, built and run in-house. It handles research, drafting, scheduling and follow-up, so a small studio can do the work of a much bigger team.',
+  },
+  {
+    kind: 'Client work · Bangladesh',
+    title: 'Glowmiie Bop',
+    text: 'A full online store for a beauty brand in Bangladesh: product catalogue, online ordering, order tracking and an admin panel the owner runs herself.',
+    href: 'https://glowmiiebop.com',
+    cta: 'Visit the store',
+  },
+  {
+    kind: 'Client work · Bangladesh',
+    title: 'Rustic Green Agro',
+    text: 'A website for an agro company in Rajshahi, Bangladesh, presenting its fresh produce, livestock and dairy lines in a product catalogue.',
+    href: 'https://demo.getatlas.ca',
+    cta: 'Visit the site',
+  },
+  {
+    kind: 'Client work · Bangladesh',
+    title: 'Bunon Katha',
+    text: 'A website for a handmade products brand in Bangladesh, with a product showcase built around the maker\'s own photos and prices.',
+    href: 'https://demo.bunonkathabd.getatlas.ca',
+    cta: 'Visit the site',
+  },
+  {
+    kind: 'Client work · Dubai',
+    title: 'Desert Rise Real Estate',
+    text: 'Website and digital base for a Dubai real estate firm, built to present listings and enquiries professionally.',
+    note: 'Demo available on request',
+  },
+];
+
 const leadRescue = PAID_PLANS.find((plan) => plan.id === 'lead-rescue')!;
 
 const businessJsonLd = {
@@ -237,6 +280,37 @@ export default function HomePage() {
             </div>
             <div className={styles.moreRow}>
               <Link className={styles.moreLink} href="/services">See all services →</Link>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="work" className={styles.section} aria-labelledby="work-title">
+          <div className={styles.wrapWide}>
+            <span className={styles.eyebrow}>Our work</span>
+            <h2 id="work-title" className={styles.h2}>Websites and systems we have built and run.</h2>
+            <p className={styles.lead}>
+              Our own products, and websites built for clients in Canada and abroad. They are live —
+              have a look at what we could build for you.
+            </p>
+            <div className={styles.workGrid}>
+              {WORK.map(({ kind, title, text, href, cta, note }, i) => {
+                const inner = (
+                  <>
+                    <span className={styles.workKind}>{kind}</span>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    {href && cta && <span className={styles.more}>{cta} →</span>}
+                    {!href && note && <span className={styles.more}>{note}</span>}
+                  </>
+                );
+                const fxProps = { 'data-reveal': '', style: { '--d': `${(i % 3) * 90}ms` } as CSSProperties };
+                return href ? (
+                  <a key={title} href={href} target="_blank" rel="noreferrer" className={styles.niche} data-glow="" {...fxProps}>{inner}</a>
+                ) : (
+                  <div key={title} className={styles.niche} {...fxProps}>{inner}</div>
+                );
+              })}
             </div>
           </div>
         </section>
