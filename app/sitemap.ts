@@ -11,12 +11,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Real "last changed" dates (not "now") so Google can tell what actually changed.
   // Update the matching date when the page content changes.
   const d = (iso: string) => new Date(`${iso}T00:00:00Z`);
-  const BUSINESS = d("2026-10-26");
+  const BUSINESS = d("2026-11-27");
   const NEW_PAGES = d("2026-10-27");
   const LEGAL = d("2026-10-25");
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: NEW_PAGES, changeFrequency: "weekly", priority: 1.0 },
+    { url: BASE_URL, lastModified: BUSINESS, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE_URL}/services`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/pricing`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/faq`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.7 },

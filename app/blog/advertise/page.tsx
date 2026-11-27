@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: URL,
     title: 'Advertise with Atlas Travel',
     description: 'Sponsored guides and travel partnerships, always clearly labelled.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Atlas Travel — sponsored guides and partnerships' }],
   },
 };
 

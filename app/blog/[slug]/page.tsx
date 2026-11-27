@@ -27,15 +27,16 @@ function extractDestination(title: string): string {
   return m ? m[1].replace(/[:\-()"]/g, '').trim() : title.split(' ')[0];
 }
 
-function injectInlinePhotos(html: string, photos: string[] | null | undefined): string {
+function injectInlinePhotos(html: string, photos: string[] | null | undefined, altBase = 'Atlas Travel guide photo'): string {
   if (!html) return html;
   const validPhotos = Array.isArray(photos)
     ? photos.filter((url) => typeof url === "string" && url.trim() !== "")
     : [];
   if (validPhotos.length === 0) return html;
 
+  const safeAlt = altBase.replace(/"/g, '&quot;');
   const makeImgTag = (url: string) =>
-    `<img src="${url}" alt="" loading="lazy" />`;
+    `<img src="${url}" alt="${safeAlt}" loading="lazy" />`;
 
   // Mode 1: marker mode — replace [photo-1], [photo-2], ... [photo-5]
   const hasMarkers = /\[photo-[1-5]\]/.test(html);
@@ -184,7 +185,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {post.cover_image_url && (
         <div className={s.hero}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.cover_image_url} alt="" />
+          <img src={post.cover_image_url} alt={post.title} />
         </div>
       )}
 
@@ -234,7 +235,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           {post.content ? (
-            <div className={`${s.body} article-body`} dangerouslySetInnerHTML={{ __html: injectInlinePhotos(post.content, post.inline_photos) }} />
+            <div className={`${s.body} article-body`} dangerouslySetInnerHTML={{ __html: injectInlinePhotos(post.content, post.inline_photos, post.title) }} />
           ) : (
             <p className={s.desc}>This guide is being written.</p>
           )}
@@ -272,7 +273,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <Link key={rp.id} href={"/blog/" + rp.slug} className={s.card}>
                 <div className={s.cardImg}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {rp.cover_image_url ? <img src={rp.cover_image_url} alt="" loading="lazy" /> : null}
+                  {rp.cover_image_url ? <img src={rp.cover_image_url} alt={rp.title} loading="lazy" /> : null}
                 </div>
                 <div className={s.meta}><span className={s.topic}>{blogTopic(rp.category)}</span>{rp.read_time && <span>{rp.read_time}</span>}</div>
                 <h3 className={s.cardTitle}>{rp.title}</h3>

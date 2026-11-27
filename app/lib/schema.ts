@@ -9,11 +9,17 @@ export function businessNode(extra: Record<string, unknown> = {}) {
     '@type': 'ProfessionalService',
     '@id': `${SITE}/#business`,
     name: 'Atlas AI Technologies',
+    legalName: 'ATLAS AI TECHNOLOGIES',
     url: `${SITE}/`,
     description:
       'Lead follow-up and workflow automation for small and growing businesses: missed-call text-back, instant web-form replies, CRM setup and approved follow-ups.',
     areaServed: [
       { '@type': 'City', name: 'Toronto' },
+      { '@type': 'City', name: 'Mississauga' },
+      { '@type': 'City', name: 'Brampton' },
+      { '@type': 'City', name: 'Vaughan' },
+      { '@type': 'City', name: 'Markham' },
+      { '@type': 'City', name: 'Richmond Hill' },
       { '@type': 'AdministrativeArea', name: 'Greater Toronto Area' },
       { '@type': 'Country', name: 'Canada' },
     ],

@@ -14,7 +14,7 @@ import { SITE, breadcrumbs, businessNode, jsonLd } from '../lib/schema';
 export const metadata: Metadata = {
   title: { absolute: 'Services: Lead Capture, Follow-Ups, Automation & Your Own AI Assistant | Atlas AI Technologies' },
   description:
-    'Lead capture & instant reply, follow-ups & email automation, client intake & portals, reports & dashboards, business process automation, AI integrations, digital base setup and your own private AI assistant. Atlas AI Technologies, Toronto.',
+    'Lead capture, follow-ups, client intake portals, reports, process automation and your own AI assistant — built and supported by Atlas AI Technologies, Toronto.',
   alternates: { canonical: '/services' },
   openGraph: {
     type: 'website',

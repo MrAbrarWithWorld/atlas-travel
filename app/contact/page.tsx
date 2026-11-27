@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     title: 'Free Missed-Lead Audit | Atlas AI Technologies',
     description: 'Tell us about your business. We test your response time and send a short report with a fix plan. Free, no card.',
     url: 'https://getatlas.ca/contact',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Atlas AI Technologies: every lead answered in seconds' }],
   },
 };
 

@@ -39,7 +39,7 @@ import { FAQS } from './lib/faqs';
 export const metadata: Metadata = {
   title: { absolute: 'AI & Automation for Small and Growing Businesses in Toronto | Atlas AI Technologies' },
   description:
-    'Toronto studio building practical AI and automation for small and growing businesses: lead follow-up, client intake portals, reports, AI assistants and websites. Free audit. Plans from $29/month.',
+    'Toronto studio building practical AI and automation for small businesses: lead follow-up, client portals, reports, AI assistants and websites. Free audit.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -117,12 +117,19 @@ const leadRescue = PAID_PLANS.find((plan) => plan.id === 'lead-rescue')!;
 const businessJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': 'https://getatlas.ca/#business',
   name: 'Atlas AI Technologies',
+  legalName: 'ATLAS AI TECHNOLOGIES',
   url: 'https://getatlas.ca/',
   description:
     'Lead follow-up and workflow automation for small and growing businesses: missed-call text-back, instant web-form replies, CRM setup and approved follow-ups.',
   areaServed: [
     { '@type': 'City', name: 'Toronto' },
+    { '@type': 'City', name: 'Mississauga' },
+    { '@type': 'City', name: 'Brampton' },
+    { '@type': 'City', name: 'Vaughan' },
+    { '@type': 'City', name: 'Markham' },
+    { '@type': 'City', name: 'Richmond Hill' },
     { '@type': 'AdministrativeArea', name: 'Greater Toronto Area' },
     { '@type': 'Country', name: 'Canada' },
   ],

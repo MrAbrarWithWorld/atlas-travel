@@ -42,7 +42,7 @@ function Card({ post }: { post: Post }) {
     <Link href={`/blog/${post.slug}`} className={s.card}>
       <div className={s.cardImg}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {post.cover_image_url ? <img src={post.cover_image_url} alt="" loading="lazy" /> : null}
+        {post.cover_image_url ? <img src={post.cover_image_url} alt={post.title} loading="lazy" /> : null}
       </div>
       <Meta post={post} />
       <h3 className={s.cardTitle}>{post.title}</h3>
@@ -172,7 +172,7 @@ export default function BlogClient({
             <Link href={`/blog/${featured.slug}`} className={s.featured}>
               <div className={s.featuredImg}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {featured.cover_image_url ? <img src={featured.cover_image_url} alt="" /> : null}
+                {featured.cover_image_url ? <img src={featured.cover_image_url} alt={featured.title} /> : null}
               </div>
               <div className={s.featuredBody}>
                 <Meta post={featured} />
