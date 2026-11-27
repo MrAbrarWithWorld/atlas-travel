@@ -118,7 +118,7 @@ export default function SiteNav({
     <>
       <style>{`
         .snav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,10,8,0.78); border-bottom: 1px solid rgba(255,236,200,0.10); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif; }
-        .snav-inner { max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px; }
+        .snav-inner { width: min(94vw, 1600px); margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px; }
         .snav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
         .snav .snav-link, .snav-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: #d9d4c9; font: inherit; font-size: 14.5px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color .2s ease, background-color .2s ease; }
         .snav .snav-link:hover, .snav-toggle:hover { color: #f4efe6; background: rgba(255,236,200,0.05); }
