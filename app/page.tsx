@@ -169,9 +169,10 @@ export default function HomePage() {
                 AI and automation that take the busywork off <em>your business.</em>
               </h1>
               <p className={styles.heroText}>
-                We are a Toronto studio that builds practical systems for small and growing businesses: lead
-                follow-up, client intake portals, reports and dashboards, AI assistants and websites. We set it up
-                with the tools you already use, test it with you and keep it running. Plans from $29/month.
+                For small and growing businesses in Toronto &amp; the GTA that lose work to missed calls and slow
+                replies: we build the system that answers every lead in seconds, follows up for you and keeps every
+                enquiry in one place — with the tools you already use. Start free: we test how fast you answer today
+                and send a fix plan within 2–3 business days. Founding plans from $29/month.
               </p>
               <div className={styles.actions}>
                 <Link className={styles.primary} href={contactFor('free-audit')}>
@@ -179,6 +180,11 @@ export default function HomePage() {
                 </Link>
                 <Link className={styles.secondary} href="/services">See what we build</Link>
               </div>
+              <p className={styles.heroSteps}>
+                <span><strong>Step 1:</strong> Free audit — report in 2–3 business days</span>
+                <span><strong>Step 2:</strong> Optional 15-minute call, fixed price in writing</span>
+                <span><strong>Step 3:</strong> We build it, test it with you, keep it running</span>
+              </p>
               <div className={styles.trustRow}>
                 <span><CheckCircle size={18} weight="fill" aria-hidden="true" /> Free audit, no card</span>
                 <span><CheckCircle size={18} weight="fill" aria-hidden="true" /> You approve what customers see</span>

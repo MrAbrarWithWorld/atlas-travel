@@ -55,6 +55,8 @@
 .trustRow { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; font-size: 14px; color: var(--muted); }
 .trustRow span { display: inline-flex; align-items: center; gap: 8px; }
 .trustRow svg { color: var(--good); flex-shrink: 0; }
+.heroSteps { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 20px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.heroSteps strong { color: var(--gold-bright); font-weight: 700; }
 
 /* Example lead timeline card */
 .demo { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }

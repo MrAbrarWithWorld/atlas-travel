@@ -126,7 +126,7 @@ export default function ContactForm({ initialService, attribution }: ContactForm
           {duplicate ? 'We already have your details' : 'Request received'}
         </h2>
         <p style={{ color: '#aaa79f', fontSize: 15, lineHeight: 1.6, margin: '0 0 18px' }}>
-          {duplicate ? 'Your contact is already on file. Atlas will review the latest request and follow up personally.' : 'Atlas will review the workflow and contact you with the clearest next step.'}
+          {duplicate ? 'Your contact is already on file. Atlas will review the latest request and follow up personally — usually within two business days.' : 'We review every request personally and usually reply within two business days. If you asked for the free audit, your 1-page report follows within 2–3 business days.'}
         </p>
         {requestId && <p style={{ color: '#7d7a73', fontSize: 11, margin: '0 0 28px' }}>Request reference: {requestId}</p>}
         <Link href="/services" style={{ color: '#e6b854', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>← Back to Services</Link>
@@ -146,8 +146,8 @@ export default function ContactForm({ initialService, attribution }: ContactForm
         @media (prefers-reduced-motion: reduce) { .cf-submit { transition: none; } .cf-submit:not(:disabled):hover, .cf-submit:not(:disabled):active { transform: none; } }
         .cf-input option { background: #15130f; color: #f4efe6; }
       `}</style>
-      <h2 style={{ fontFamily: 'inherit', fontWeight: 700, letterSpacing: '-0.01em', fontSize: 24, color: '#f1eee7', margin: '0 0 8px' }}>Tell us about the workflow</h2>
-      <p style={{ color: '#aaa79f', fontSize: 13, lineHeight: 1.55, margin: '0 0 24px' }}>A few practical details help us recommend the smallest useful starting point.</p>
+      <h2 style={{ fontFamily: 'inherit', fontWeight: 700, letterSpacing: '-0.01em', fontSize: 24, color: '#f1eee7', margin: '0 0 8px' }}>{initialService === 'free-audit' ? 'Get your free missed-lead audit' : 'Tell us about the workflow'}</h2>
+      <p style={{ color: '#aaa79f', fontSize: 13, lineHeight: 1.55, margin: '0 0 24px' }}>{initialService === 'free-audit' ? 'About a minute to fill in. We test how fast your business answers new enquiries and send your 1-page report within 2–3 business days. Free — no card, no obligation.' : 'A few practical details help us recommend the smallest useful starting point.'}</p>
 
       <form onSubmit={handleSubmit} aria-busy={status === 'loading'} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div className="cf-row">
@@ -190,7 +190,7 @@ export default function ContactForm({ initialService, attribution }: ContactForm
           </div>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <button type="submit" className="cf-submit" disabled={status === 'loading'} style={{ background: status === 'loading' ? '#8a6f35' : 'linear-gradient(135deg, #f8e8bf 0%, #edc46c 30%, #d9a843 60%, #ad7720 100%)', color: '#1d1608', border: 'none', borderRadius: 999, padding: '15px 30px', fontSize: 14.5, fontWeight: 700, letterSpacing: '0.02em', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.55), 0 12px 30px -12px rgba(217,168,67,0.72)', cursor: status === 'loading' ? 'not-allowed' : 'pointer', fontFamily: 'DM Sans, sans-serif' }}>{status === 'loading' ? 'Sending…' : 'Send my request →'}</button>
+          <button type="submit" className="cf-submit" disabled={status === 'loading'} style={{ background: status === 'loading' ? '#8a6f35' : 'linear-gradient(135deg, #f8e8bf 0%, #edc46c 30%, #d9a843 60%, #ad7720 100%)', color: '#1d1608', border: 'none', borderRadius: 999, padding: '15px 30px', fontSize: 14.5, fontWeight: 700, letterSpacing: '0.02em', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.55), 0 12px 30px -12px rgba(217,168,67,0.72)', cursor: status === 'loading' ? 'not-allowed' : 'pointer', fontFamily: 'DM Sans, sans-serif' }}>{status === 'loading' ? 'Sending…' : form.service === 'free-audit' ? 'Request my free audit →' : 'Send my request →'}</button>
           <span style={{ fontSize: 12, color: '#aaa79f' }}>* Required · You can choose “Not sure”</span>
         </div>
       </form>
