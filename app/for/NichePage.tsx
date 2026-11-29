@@ -61,6 +61,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
       'Happy customers are asked for a review while the job is fresh.',
     ],
     startWith: 'lead-rescue',
+    resource: { href: '/guides/missed-call-text-back-for-trades', label: 'Missed-Call Text-Back for GTA Trades: How It Works', note: 'the full guide — what a good message says, Canadian texting rules and what it should cost.' },
     faqs: [
       {
         q: 'Do I need a new phone number?',

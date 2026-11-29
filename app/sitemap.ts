@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/for/agencies`, lastModified: NEW_PAGES, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/guides/how-to-choose-an-automation-partner`, lastModified: NEW_PAGES, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/guides/diy-automation-vs-hiring-help`, lastModified: NEW_PAGES, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/guides/missed-call-text-back-for-trades`, lastModified: d("2026-11-29"), changeFrequency: "monthly", priority: 0.7 },
     ...AREAS.map((area) => ({
       url: `${BASE_URL}/areas/${area.slug}`,
       lastModified: NEW_PAGES,
