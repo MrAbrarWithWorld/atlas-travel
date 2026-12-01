@@ -37,7 +37,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
     slug: 'trades',
     metaTitle: 'Missed-Call Text-Back & Lead Follow-Up for Contractors in Toronto',
     metaDescription:
-      'For HVAC, plumbing, roofing, renovation and cleaning companies: text back missed calls in seconds, answer web enquiries instantly and follow up on every quote. Free audit.',
+      'For HVAC, plumbing, roofing, renovation and cleaning companies: text back missed calls in seconds, answer web enquiries instantly and follow up quotes. Free audit.',
     eyebrow: 'For trades & home services',
     h1: 'Stop losing jobs to missed calls.',
     intro:
@@ -81,7 +81,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
     slug: 'realtors',
     metaTitle: 'Lead Follow-Up Automation for Realtors, Brokerages & Mortgage Agents in Toronto',
     metaDescription:
-      'Reply to portal and website leads in seconds, run a 7-day follow-up you approve and keep every contact tagged in one CRM. Built for GTA realtors and mortgage agents. Free audit.',
+      'Reply to portal and website leads in seconds, run a 7-day follow-up you approve, keep contacts tagged in one CRM. GTA realtors and mortgage agents. Free audit.',
     eyebrow: 'For real estate agents, brokerages & mortgage agents',
     h1: 'Reply to every new lead before it goes cold.',
     intro:
@@ -125,7 +125,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
     slug: 'property-managers',
     metaTitle: 'Tenant Enquiry, Showing & Maintenance Request Automation for Property Managers in Toronto',
     metaDescription:
-      'For property managers, condo management offices and landlords: answer rental enquiries fast, book showings, log every maintenance request and keep owners updated. Free audit.',
+      'For property managers, condo offices and landlords: answer rental enquiries fast, book showings, log maintenance requests and keep owners updated. Free audit.',
     eyebrow: 'For property managers & landlords',
     h1: 'Faster replies to tenants. Fewer dropped requests.',
     intro:
@@ -211,7 +211,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
     slug: 'salons',
     metaTitle: 'Booking Replies, Reminders & Review Requests for Salons and Spas in Toronto',
     metaDescription:
-      'For salons, spas and studios: answer booking enquiries in seconds, send appointment reminders and ask for reviews automatically. Built for Toronto and GTA owners. Free audit.',
+      'For salons, spas and studios: answer booking enquiries in seconds, send appointment reminders and ask for reviews automatically. Toronto and GTA. Free audit.',
     eyebrow: 'For salons, spas & studios',
     h1: 'Fewer no-shows. More reviews. Less time on the phone.',
     intro:
@@ -254,7 +254,7 @@ export const NICHES: Record<'trades' | 'realtors' | 'property-managers' | 'bookk
     slug: 'restaurants',
     metaTitle: 'Catering Enquiry Replies & Review Requests for Restaurants and Local Shops in Toronto',
     metaDescription:
-      'For restaurants, cafes and local shops: answer catering and event enquiries in seconds, follow up on quotes and collect reviews automatically. Toronto and GTA. Free audit.',
+      'For restaurants, cafes and local shops: answer catering and event enquiries in seconds, follow up on quotes and collect reviews. Toronto and GTA. Free audit.',
     eyebrow: 'For restaurants & local shops',
     h1: 'Answer every catering enquiry while it is still hot.',
     intro:

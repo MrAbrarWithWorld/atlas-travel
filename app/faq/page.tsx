@@ -11,7 +11,7 @@ import { SITE, breadcrumbs, jsonLd } from '../lib/schema';
 export const metadata: Metadata = {
   title: { absolute: 'FAQ: Prices, Contracts, Software & Data | Atlas AI Technologies' },
   description:
-    'Straight answers: how much it costs, why founding prices are low, whether you need new software, what gets sent without you, contracts, customer data safety and your own AI assistant.',
+    'Straight answers: how much it costs, why founding prices are low, whether you need new software, what gets sent without you, contracts and customer data safety.',
   alternates: { canonical: '/faq' },
   openGraph: {
     type: 'website',

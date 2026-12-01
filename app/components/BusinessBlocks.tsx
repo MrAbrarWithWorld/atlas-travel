@@ -304,6 +304,7 @@ const FOOTER_GROUPS: { title: string; links: MoreLink[] }[] = [
       { href: '/guides/how-to-choose-an-automation-partner', label: 'Choosing an automation partner' },
       { href: '/guides/diy-automation-vs-hiring-help', label: 'DIY or hire help?' },
       { href: '/guides/missed-call-text-back-for-trades', label: 'Missed-call text-back, explained' },
+      { href: '/guides/realtor-lead-follow-up-first-7-days', label: 'Realtor follow-up: the first 7 days' },
       { href: '/playbook', label: 'Free realtor playbook: 25 AI prompts' },
     ],
   },

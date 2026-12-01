@@ -5,7 +5,7 @@ import PlaybookForm from './PlaybookForm';
 export const metadata: Metadata = {
   title: 'Free Playbook: 25 AI Prompts Every GTA Realtor Should Be Using | Atlas AI Technologies',
   description:
-    'A free playbook for GTA realtors: 25 copy-paste AI prompts for speed-to-lead replies, follow-up sequences, listings and content — plus the research on why the first 5 minutes decide the deal.',
+    'Free playbook for GTA realtors: 25 copy-paste AI prompts for speed-to-lead replies, follow-up sequences, listings and content. First 5 minutes decide the deal.',
 };
 
 const STATS = [

@@ -10,7 +10,7 @@ import { SITE, breadcrumbs, jsonLd } from '../../lib/schema';
 const PATH = '/guides/how-to-choose-an-automation-partner';
 const TITLE = 'How to Choose an Automation Partner for Your Small Business (Toronto Guide)';
 const DESCRIPTION =
-  'A plain checklist for small-business owners hiring someone to automate lead follow-up, intake or reporting: what to ask, what to avoid, and how to start with a low-risk test.';
+  'A plain checklist for small-business owners hiring help to automate lead follow-up or intake: what to ask, what to avoid, and how to start with a low-risk test.';
 const PUBLISHED = '2026-10-27';
 
 export const metadata: Metadata = {
