@@ -161,6 +161,7 @@ export default function HomePage() {
 
       <main>
         <section className={`${styles.hero} ${styles.fxHero}`}>
+          <div className={styles.heroGlow} aria-hidden="true" />
           <HeroConstellation targetId="lead-demo" />
           <div className={`${styles.wrap} ${styles.heroGrid}`}>
             <div className={styles.heroIn}>
@@ -194,7 +195,7 @@ export default function HomePage() {
             </div>
 
             <div className={styles.demoStage}>
-            <div id="lead-demo" className={styles.demo} aria-label="Example: how Lead Rescue handles a missed call">
+            <div id="lead-demo" className={styles.demo} data-glow="" aria-label="Example: how Lead Rescue handles a missed call">
               <div className={styles.demoHead}>
                 <span>Example · Lead Rescue</span>
                 <span className={styles.live}>Running</span>

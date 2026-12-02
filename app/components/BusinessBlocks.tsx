@@ -127,7 +127,7 @@ export function StepsSection() {
       <div className={styles.wrap}>
         <span className={styles.eyebrow}>How it works</span>
         <h2 id="how-title" className={styles.h2}>{STEPS_HEADING}</h2>
-        <ol className={styles.steps}>
+        <ol className={styles.steps} data-reveal="">
           {STEPS.map((step) => (
             <li key={step.title} className={styles.step}>
               <h3>{step.title}</h3>
@@ -171,7 +171,7 @@ export function FaqSection({ items, more }: { items: Faq[]; more?: MoreLink }) {
       <div className={styles.wrap}>
         <span className={styles.eyebrow}>Questions</span>
         <h2 id="faq-title" className={styles.h2}>Straight answers.</h2>
-        <div className={styles.faq}>
+        <div className={styles.faq} data-reveal="">
           {items.map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
@@ -210,7 +210,7 @@ export function FinalCta({
 }) {
   return (
     <section className={textured ? `${styles.final} ${styles.texture}` : styles.final}>
-      <div className={styles.wrap}>
+      <div className={styles.wrap} data-reveal="">
         <h2 className={styles.h2}>{title}</h2>
         <p className={styles.lead}>{text}</p>
         <div className={styles.actions}>
@@ -241,8 +241,8 @@ export function WhyUsSection({ heading = 'Why owners work with us.' }: { heading
         <span className={styles.eyebrow}>Why Atlas</span>
         <h2 id="why-title" className={styles.h2}>{heading}</h2>
         <ul className={styles.whyGrid}>
-          {WHY_US.map((item) => (
-            <li key={item.title}>
+          {WHY_US.map((item, i) => (
+              <li key={item.title} data-reveal="" style={{ '--d': `${i * 70}ms` } as CSSProperties}>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </li>
@@ -263,7 +263,7 @@ export function AuditBand({
 }) {
   return (
     <section className={styles.auditBand} aria-label="Free audit offer">
-      <div className={`${styles.wrap} ${styles.auditBandInner}`}>
+      <div className={`${styles.wrap} ${styles.auditBandInner}`} data-reveal="">
         <div>
           <h2>{title}</h2>
           <p>{text}</p>

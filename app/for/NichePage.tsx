@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle, Lightning, Warning } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../components/SiteNav';
@@ -15,6 +16,7 @@ import {
   type Faq,
 } from '../components/BusinessBlocks';
 import { contactFor } from '../lib/offer';
+import RevealRoot from '../components/fx/RevealRoot';
 
 type Niche = {
   slug: string;
@@ -369,14 +371,15 @@ export function NicheView({ data }: { data: Niche }) {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceJsonLd, faqJsonLd(data.faqs)]) }}
       />
       <SiteNav activePath={`/for/${data.slug}`} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>{data.eyebrow} · Toronto &amp; GTA</span>
             <h1 className={styles.h1}>{data.h1}</h1>
@@ -402,7 +405,7 @@ export function NicheView({ data }: { data: Niche }) {
             <span className={styles.eyebrow}>Sound familiar?</span>
             <h2 id="fit-title" className={styles.h2}>What we fix</h2>
             <div className={styles.proofGrid}>
-              <div className={styles.card}>
+              <div className={styles.card} data-reveal="" data-glow="">
                 <span className={styles.icon}><Warning size={22} weight="duotone" aria-hidden="true" /></span>
                 <h3>Where leads slip away today</h3>
                 <ul className={styles.features}>
@@ -411,7 +414,7 @@ export function NicheView({ data }: { data: Niche }) {
                   ))}
                 </ul>
               </div>
-              <div className={styles.card}>
+              <div className={styles.card} data-reveal="" data-glow="" style={{ '--d': '90ms' } as CSSProperties}>
                 <span className={styles.icon}><Lightning size={22} weight="duotone" aria-hidden="true" /></span>
                 <h3>What we set up for you</h3>
                 <ul className={styles.features}>
@@ -428,7 +431,7 @@ export function NicheView({ data }: { data: Niche }) {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>After setup</span>
             <h2 id="easier-title" className={styles.h2}>What gets easier</h2>
-            <ul className={styles.easierList}>
+            <ul className={styles.easierList} data-reveal="">
               {data.easier.map((item) => (
                 <li key={item}><CheckCircle size={18} weight="fill" aria-hidden="true" /><span>{item}</span></li>
               ))}
@@ -437,7 +440,7 @@ export function NicheView({ data }: { data: Niche }) {
         </section>
 
         <WhyUsSection />
-        <PricingSection heading="Founding prices. Start free." />
+        <PricingSection heading="Founding prices. Start free." fx />
         <AuditBand />
         <StepsSection />
         <FaqSection items={data.faqs} />

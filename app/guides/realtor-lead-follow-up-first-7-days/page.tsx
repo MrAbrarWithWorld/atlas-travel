@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../../components/SiteNav';
+import RevealRoot from '../../components/fx/RevealRoot';
 import styles from '../../business.module.css';
 import { AuditBand, BusinessFooter, FaqSection, FinalCta, faqJsonLd, type Faq } from '../../components/BusinessBlocks';
 import { contactFor, PAID_PLANS } from '../../lib/offer';
@@ -111,14 +112,15 @@ export default function RealtorFollowUpPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([articleJsonLd, breadcrumbs('Guide: Realtor lead follow-up', PATH), faqJsonLd(FAQS)])}
       />
       <SiteNav activePath={PATH} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Guide · December 2026</span>
             <h1 className={styles.h1}>Realtor lead follow-up: what the first 7 days should actually look like.</h1>
@@ -140,7 +142,7 @@ export default function RealtorFollowUpPage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Why the first week decides it</span>
             <h2 id="why-title" className={styles.h2}>Leads rarely say no. They just stop hearing from you.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               {WHY.map((c) => (
                 <div key={c.title} className={styles.card}>
                   <h3>{c.title}</h3>
@@ -157,7 +159,7 @@ export default function RealtorFollowUpPage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>The plan</span>
             <h2 id="days-title" className={styles.h2}>Five touches across the first 7 days.</h2>
-            <ol className={styles.steps}>
+            <ol className={styles.steps} data-reveal="">
               {DAYS.map((s, i) => (
                 <li key={s} className={styles.step}>
                   <h3>{i + 1}</h3>
@@ -179,7 +181,7 @@ export default function RealtorFollowUpPage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>System vs you</span>
             <h2 id="split-title" className={styles.h2}>Automate the schedule. Keep the relationship.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               {SPLIT.map((c) => (
                 <div key={c.title} className={styles.card}>
                   <h3>{c.title}</h3>

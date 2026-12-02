@@ -7,6 +7,7 @@ import { AuditBand, BusinessFooter, FaqSection, FinalCta, StepsSection, faqJsonL
 import { AREAS, getArea } from '../lib/areas';
 import { contactFor, PAID_PLANS } from '../lib/offer';
 import { SITE, breadcrumbs, businessNode, jsonLd } from '../lib/schema';
+import RevealRoot from '../components/fx/RevealRoot';
 
 export function areaMetadata(slug: string): Metadata {
   const area = getArea(slug);
@@ -65,14 +66,15 @@ export function AreaView({ slug }: { slug: string }) {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([businessNode(), serviceJsonLd, breadcrumbs(`${area.name} service area`, path), faqJsonLd(faqs)])}
       />
       <SiteNav activePath={path} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>
               <MapPin size={14} weight="bold" aria-hidden="true" /> Service area · {area.name}
@@ -92,7 +94,7 @@ export function AreaView({ slug }: { slug: string }) {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Who it fits</span>
             <h2 id="fit-title" className={styles.h2}>Small businesses in {area.name} that miss calls and enquiries.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               <div className={styles.card}>
                 <h3>Businesses we usually fit</h3>
                 <ul className={styles.features}>

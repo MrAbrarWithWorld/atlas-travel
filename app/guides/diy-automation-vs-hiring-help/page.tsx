@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../../components/SiteNav';
+import RevealRoot from '../../components/fx/RevealRoot';
 import styles from '../../business.module.css';
 import { AuditBand, BusinessFooter, FaqSection, FinalCta, faqJsonLd, type Faq } from '../../components/BusinessBlocks';
 import { contactFor, PAID_PLANS } from '../../lib/offer';
@@ -101,14 +102,15 @@ export default function DiyVsHirePage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([articleJsonLd, breadcrumbs('Guide: DIY vs hiring help', PATH), faqJsonLd(FAQS)])}
       />
       <SiteNav activePath={PATH} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Guide · Updated October 2026</span>
             <h1 className={styles.h1}>DIY automation or hire help? A fair look for small businesses.</h1>
@@ -128,7 +130,7 @@ export default function DiyVsHirePage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Three ways to do it</span>
             <h2 id="options-title" className={styles.h2}>What each option really asks of you.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               {OPTIONS.map((o) => (
                 <div key={o.title} className={styles.card}>
                   <h3>{o.title}</h3>
@@ -148,7 +150,7 @@ export default function DiyVsHirePage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Quick self-check</span>
             <h2 id="check-title" className={styles.h2}>Five questions to decide.</h2>
-            <ol className={styles.steps}>
+            <ol className={styles.steps} data-reveal="">
               {CHECKS.map((c, i) => (
                 <li key={c} className={styles.step}>
                   <h3>{i + 1}</h3>

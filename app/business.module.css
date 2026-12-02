@@ -740,3 +740,55 @@ a.niche:hover { border-color: var(--gold); transform: translateY(-2px); }
 @media (max-width: 1280px) { .workGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .workGrid { grid-template-columns: minmax(0, 1fr); } }
 .workKind { font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+
+/* ==========================================================================
+   Day 6 (2026-12-02) — design polish I: motion & hero, extended sitewide.
+   Homepage hero gains a slow gold glow drift + a pointer spotlight on the
+   demo card. Subpage heroes (guides, /for/*, /areas/*) gain the .subHero
+   treatment: gold glow, dot texture, staggered entrance. The fx reveal
+   layer now also runs on those pages (they add .fx + RevealRoot).
+   Transform/opacity only, no new libraries; the global .page
+   prefers-reduced-motion block above switches all of this off.
+   ========================================================================== */
+.heroGlow {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(46% 52% at 74% 38%, rgba(215, 167, 68, 0.13), transparent 70%);
+  animation: fxGlowDrift 16s ease-in-out infinite alternate;
+}
+@keyframes fxGlowDrift {
+  from { opacity: 0.55; transform: translate3d(-2.5%, -1.5%, 0) scale(1); }
+  to { opacity: 1; transform: translate3d(2.5%, 2%, 0) scale(1.07); }
+}
+.fxHero .demo[data-glow] { overflow: hidden; }
+.fxHero .demo[data-glow]::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(236, 192, 103, 0.13), transparent 65%);
+}
+.fxHero .demo[data-glow]:hover::before { opacity: 1; }
+
+/* Subpage hero: same gold glow + dot texture language as the homepage hero */
+.subHero { position: relative; isolation: isolate; overflow: hidden; }
+.subHero::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(52% 60% at 78% 8%, rgba(215, 167, 68, 0.11), transparent 70%),
+    radial-gradient(38% 40% at 4% 26%, rgba(56, 168, 255, 0.045), transparent 70%);
+}
+.subHero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(241, 238, 231, 0.11) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 78% at 68% 0%, #000 12%, transparent 72%);
+  mask-image: radial-gradient(ellipse 68% 78% at 68% 0%, #000 12%, transparent 72%);
+}
+.subHero .eyebrow, .subHero .h1, .subHero .heroText, .subHero .actions { animation: fxRise .9s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; }
+.subHero .h1 { animation-name: fxRiseText; }
+.subHero .heroText { animation-delay: .14s; }
+.subHero .actions { animation-delay: .24s; }
+
+/* Pointer glow for plain (non-link) cards on fx pages */
+.fx .card[data-glow] { position: relative; isolation: isolate; overflow: hidden; }
+.fx .card[data-glow]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(236, 192, 103, 0.12), transparent 65%);
+}
+.fx .card[data-glow]:hover::before { opacity: 1; }

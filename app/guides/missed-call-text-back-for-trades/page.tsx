@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../../components/SiteNav';
+import RevealRoot from '../../components/fx/RevealRoot';
 import styles from '../../business.module.css';
 import { AuditBand, BusinessFooter, FaqSection, FinalCta, faqJsonLd, type Faq } from '../../components/BusinessBlocks';
 import { contactFor, PAID_PLANS } from '../../lib/offer';
@@ -98,14 +99,15 @@ export default function MissedCallTextBackPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([articleJsonLd, breadcrumbs('Guide: Missed-call text-back', PATH), faqJsonLd(FAQS)])}
       />
       <SiteNav activePath={PATH} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Guide · November 2026</span>
             <h1 className={styles.h1}>Missed-call text-back for GTA trades: how it works, and what to check before you buy it.</h1>
@@ -127,7 +129,7 @@ export default function MissedCallTextBackPage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Why it matters</span>
             <h2 id="after-title" className={styles.h2}>What happens in the minutes after a missed call.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               {AFTER.map((c) => (
                 <div key={c.title} className={styles.card}>
                   <h3>{c.title}</h3>
@@ -144,7 +146,7 @@ export default function MissedCallTextBackPage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>How it works</span>
             <h2 id="how-title" className={styles.h2}>Four steps, none of them yours.</h2>
-            <ol className={styles.steps}>
+            <ol className={styles.steps} data-reveal="">
               {STEPS.map((s, i) => (
                 <li key={s} className={styles.step}>
                   <h3>{i + 1}</h3>

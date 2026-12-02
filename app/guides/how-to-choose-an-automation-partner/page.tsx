@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../../components/SiteNav';
+import RevealRoot from '../../components/fx/RevealRoot';
 import styles from '../../business.module.css';
 import { AuditBand, BusinessFooter, FaqSection, FinalCta, faqJsonLd, type Faq } from '../../components/BusinessBlocks';
 import { contactFor } from '../../lib/offer';
@@ -95,14 +96,15 @@ export default function GuidePage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.fx}`}>
+      <RevealRoot />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([articleJsonLd, breadcrumbs('Guide: choosing an automation partner', PATH), faqJsonLd(FAQS)])}
       />
       <SiteNav activePath={PATH} ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
-        <section className={styles.hero}>
+        <section className={`${styles.hero} ${styles.subHero}`}>
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>Guide · Updated October 2026</span>
             <h1 className={styles.h1}>How to choose an automation partner for your small business.</h1>
@@ -122,7 +124,7 @@ export default function GuidePage() {
           <div className={styles.wrap}>
             <span className={styles.eyebrow}>The checklist</span>
             <h2 id="checklist-title" className={styles.h2}>Eight questions to ask before you hire anyone.</h2>
-            <div className={styles.proofGrid}>
+            <div className={styles.proofGrid} data-reveal="">
               {CHECKLIST.map((item) => (
                 <div key={item.title} className={styles.card}>
                   <h3>{item.title}</h3>
