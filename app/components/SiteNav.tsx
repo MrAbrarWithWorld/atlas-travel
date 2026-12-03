@@ -20,6 +20,7 @@ const LINKS_BEFORE = [{ href: '/services', label: 'Services' }];
 const LINKS_AFTER = [
   { href: '/#work', label: 'Our Work' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/pay', label: 'Pay' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];
