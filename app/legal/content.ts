@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export type LegalSet = 'services' | 'travel';
-export type LegalSlug = 'privacy' | 'terms';
+export type LegalSlug = 'privacy' | 'terms' | 'payments' | 'refunds';
 export type LegalStatus = 'pending-approval' | 'in-effect';
 
 export type LegalDoc = {
@@ -37,7 +37,7 @@ export type LegalDoc = {
 
 const ROOT = path.join(process.cwd(), 'content', 'legal');
 
-export const SLUGS: LegalSlug[] = ['privacy', 'terms'];
+export const SLUGS: LegalSlug[] = ['privacy', 'terms', 'payments', 'refunds'];
 
 export const SET_LABELS: Record<LegalSet, { title: string; intro: string }> = {
   services: {

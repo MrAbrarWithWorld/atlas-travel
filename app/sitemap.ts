@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/pricing`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/faq`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/contact`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/pay`, lastModified: d("2026-12-03"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/for/trades`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/playbook`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/for/realtors`, lastModified: BUSINESS, changeFrequency: "monthly", priority: 0.8 },
@@ -45,6 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/community`, lastModified: BUSINESS, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/privacy`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
     { url: `${BASE_URL}/terms`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/legal/services/privacy`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/legal/services/terms`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/legal/services/payments`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/legal/services/refunds`, lastModified: LEGAL, changeFrequency: "monthly", priority: 0.3 },
     // Travel destination guides served by api/plan.js (/plan/:dest). Slug list is drift-checked by scripts/check-destination-slugs.mjs.
     ...DESTINATION_SLUGS.map((slug) => ({
       url: `${BASE_URL}/plan/${slug}`,

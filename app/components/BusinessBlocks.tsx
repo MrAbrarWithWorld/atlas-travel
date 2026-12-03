@@ -282,6 +282,7 @@ const FOOTER_GROUPS: { title: string; links: MoreLink[] }[] = [
     links: [
       { href: '/services', label: 'What we build' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/pay', label: 'Pay online' },
       { href: contactFor('free-audit'), label: 'Free missed-lead audit' },
       { href: '/faq', label: 'FAQ' },
     ],
@@ -344,6 +345,8 @@ export function BusinessFooter({ extra = [] }: { extra?: MoreLink[] }) {
             <Link href="/contact">Contact</Link>
             <Link href="/legal/services/privacy">Privacy</Link>
             <Link href="/legal/services/terms">Terms</Link>
+            <Link href="/legal/services/payments">Payments</Link>
+            <Link href="/legal/services/refunds">Refunds</Link>
             <Link href="/legal">Legal</Link>
             <Link href="/travel" prefetch={false}>Atlas Travel app</Link>
           </nav>
