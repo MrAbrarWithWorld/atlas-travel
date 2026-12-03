@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: 'Atlas AI Technologies',
     title: 'Eight ways we take work off your plate | Atlas AI Technologies',
     description: 'Every system is built, tested and supported by us, and you approve anything that talks to your customers.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-services.png', width: 1200, height: 630, alt: 'Atlas services: eight ways we take work off your plate' }],
   },
 };
 
@@ -65,6 +65,16 @@ export default function ServicesPage() {
                 ))}
               </nav>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-label="How a lead flows through Atlas">
+          <div className={styles.wrap}>
+            <figure className={styles.guideFigure} data-reveal="">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/lead-flow.svg" alt="Diagram: a new lead gets an instant reply, follow-ups you approve, and a booked call" loading="lazy" />
+              <figcaption>One flow for every enquiry — form, phone or email — answered in seconds, followed up until they reply.</figcaption>
+            </figure>
           </div>
         </section>
 

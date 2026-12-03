@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: 'Atlas AI Technologies',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-guide-realtor.png', width: 1200, height: 630, alt: 'Guide: realtor lead follow-up, the first 7 days' }],
   },
 };
 
@@ -172,6 +172,16 @@ export default function RealtorFollowUpPage() {
               in&rdquo; message five times. Every touch either helps, asks something easy, or makes the next step
               clear. That is what keeps a lead warm without burning your name.
             </p>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-label="The first week at a glance">
+          <div className={styles.wrap}>
+            <figure className={styles.guideFigure} data-reveal="">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/follow-up-week.svg" alt="Diagram: five follow-up touches across the first seven days, from instant reply to a clear next step" loading="lazy" />
+              <figcaption>Five touches, one week — the rhythm this guide walks through, step by step.</figcaption>
+            </figure>
           </div>
         </section>
 

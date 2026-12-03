@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PlaybookForm from './PlaybookForm';
+import SiteNav from '../components/SiteNav';
+import { BusinessFooter } from '../components/BusinessBlocks';
+import styles from '../business.module.css';
 
 export const metadata: Metadata = {
   title: 'Free Playbook: 25 AI Prompts Every GTA Realtor Should Be Using | Atlas AI Technologies',
   description:
     'Free playbook for GTA realtors: 25 copy-paste AI prompts for speed-to-lead replies, follow-up sequences, listings and content. First 5 minutes decide the deal.',
+  alternates: { canonical: '/playbook' },
+  openGraph: {
+    type: 'website',
+    url: 'https://getatlas.ca/playbook',
+    siteName: 'Atlas AI Technologies',
+    title: 'Free Playbook: 25 AI Prompts Every GTA Realtor Should Be Using',
+    description: 'Copy-paste prompts for the moments deals are won and lost — first replies, follow-ups, listings and content.',
+    images: [{ url: '/og-playbook.png', width: 1200, height: 630, alt: 'Free realtor playbook: 25 AI prompts' }],
+  },
 };
 
 const STATS = [
@@ -25,7 +37,9 @@ const PARTS = [
 
 export default function PlaybookPage() {
   return (
-    <div style={{ maxWidth: 1060, margin: '0 auto', padding: '100px 24px 80px' }}>
+    <div className={styles.page}>
+      <SiteNav activePath="/playbook" ctaLabel="Free audit →" ctaHref="/contact?service=free-audit" />
+    <div style={{ maxWidth: 'min(94vw, 1280px)', margin: '0 auto', padding: '56px 24px 80px' }}>
       {/* Badge */}
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#231f18', border: '1px solid #3a3228', borderRadius: 100, padding: '5px 14px', marginBottom: 24 }}>
         <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', color: '#e8c994' }}>FREE PLAYBOOK · FOR GTA REALTORS</span>
@@ -90,10 +104,18 @@ export default function PlaybookPage() {
         </Link>
       </div>
 
+      <figure style={{ margin: '40px 0 0' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/illustrations/playbook-prompts.svg" alt="Diagram: the five parts of the playbook — speed-to-lead, follow-up, listings, content and hard moments" loading="lazy" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 16 }} />
+        <figcaption style={{ marginTop: 12, fontSize: 13.5, lineHeight: 1.6, color: '#a09070', textAlign: 'center' }}>Five parts, one for each moment a deal is decided.</figcaption>
+      </figure>
+
       <p style={{ color: '#6f6658', fontSize: 11.5, lineHeight: 1.6, margin: '28px 0 0' }}>
         Statistics: MIT / InsideSales Lead Response Management study; National Association of Realtors; Inman 2025; Inman / AgentZap.
         Atlas AI Technologies (ATLAS AI TECHNOLOGIES, Ontario) — outcomes only, no hype: if the audit finds nothing, we&apos;ll tell you.
       </p>
+    </div>
+      <BusinessFooter />
     </div>
   );
 }

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: 'Atlas AI Technologies',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-guide-missed-call.png', width: 1200, height: 630, alt: 'Guide: missed-call text-back for GTA trades' }],
   },
 };
 
@@ -154,6 +154,11 @@ export default function MissedCallTextBackPage() {
                 </li>
               ))}
             </ol>
+            <figure className={styles.guideFigure} data-reveal="">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/missed-call.svg" alt="Diagram: missed call, automatic text-back seconds later, caller replies, job saved in one lead list" loading="lazy" />
+              <figcaption>The whole system in one picture: the call you miss still becomes a conversation.</figcaption>
+            </figure>
             <p className={styles.lead}>
               Text-back is one part of a wider setup. See{' '}
               <Link href="/services">what we build</Link> for the full picture — instant web-enquiry replies, quote

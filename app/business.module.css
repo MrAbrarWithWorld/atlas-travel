@@ -792,3 +792,8 @@ a.niche:hover { border-color: var(--gold); transform: translateY(-2px); }
   background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), rgba(236, 192, 103, 0.12), transparent 65%);
 }
 .fx .card[data-glow]:hover::before { opacity: 1; }
+
+/* Day 7: illustration figures (services + guides) */
+.guideFigure { margin: 8px 0 0; }
+.guideFigure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.guideFigure figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--dim, #a09070); text-align: center; }

@@ -339,7 +339,7 @@ export function BusinessFooter({ extra = [] }: { extra?: MoreLink[] }) {
           {AREAS.map((area) => <Link key={area.slug} href={`/areas/${area.slug}`}>{area.name}</Link>)}
         </div>
         <div className={styles.footerBottom}>
-          <span>© {new Date().getFullYear()} Atlas AI Technologies</span>
+          <span>© {new Date().getFullYear()} Atlas AI Technologies · ATLAS AI TECHNOLOGIES, Ontario · Toronto &amp; the GTA</span>
           <nav aria-label="Legal">
             <Link href="/contact">Contact</Link>
             <Link href="/legal/services/privacy">Privacy</Link>

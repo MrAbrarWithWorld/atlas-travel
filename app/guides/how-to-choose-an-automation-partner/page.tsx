@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: 'Atlas AI Technologies',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-guide.png', width: 1200, height: 630, alt: 'Atlas guide for busy owners' }],
   },
 };
 
