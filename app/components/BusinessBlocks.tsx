@@ -349,6 +349,7 @@ export function BusinessFooter({ extra = [] }: { extra?: MoreLink[] }) {
             <Link href="/legal/services/refunds">Refunds</Link>
             <Link href="/legal">Legal</Link>
             <Link href="/travel" prefetch={false}>Atlas Travel app</Link>
+            <Link href="/blog">Travel blog</Link>
           </nav>
         </div>
       </div>

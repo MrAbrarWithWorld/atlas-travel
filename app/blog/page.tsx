@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import BlogFooter from "./components/BlogFooter";
 import s from "./blog.module.css";
 import BlogClient from "./BlogClient";
+import Link from "next/link";
 import BlogNav from "./components/BlogNav";
 
 export const revalidate = 60;
@@ -72,6 +73,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           <h1 className={s.title}>Travel guides you can plan with.</h1>
           <p className={s.intro}>
             Destination guides, visa notes and budget routes, written to help you decide where to go and how to plan it.
+          </p>
+          <p className={s.affil}>
+            The Atlas travel blog, published by Atlas AI Technologies in Toronto. For our automation work with businesses, see the <Link href="/">main site</Link>.
           </p>
         </header>
         <div className={s.wrap}>

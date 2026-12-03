@@ -64,7 +64,7 @@
   outline-offset: 2px;
 }
 
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.wrap { width: min(94vw, 1600px); margin: 0 auto; padding: 0 24px; }
 
 /* ── Nav ─────────────────────────────────────────────────────────── */
 .nav {
@@ -75,7 +75,7 @@
   border-bottom: 1px solid var(--b-line);
   font-family: var(--b-sans);
 }
-.navInner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 28px; }
+.navInner { width: min(94vw, 1600px); max-width: 1600px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--b-ink); }
 .brandName { font-family: var(--b-serif); font-size: 22px; font-weight: 600; letter-spacing: 0.08em; }
 .brandSub { font-size: 13px; color: var(--b-muted); }
@@ -161,6 +161,12 @@
 .h2 { font-family: var(--b-serif); font-weight: 600; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; margin: 0; }
 .count { font-size: 14px; color: var(--b-muted); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+@media (min-width: 1400px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.affil { font-size: 14px; color: var(--b-muted); margin: 14px 0 0; }
+.affil a { color: var(--b-accent); text-decoration: none; }
+.affil a:hover { text-decoration: underline; }
 .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
 .cardImg { position: relative; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; background: var(--b-surface-2); margin-bottom: 14px; }
 .cardTitle { font-family: var(--b-serif); font-size: 23px; line-height: 1.18; font-weight: 600; margin: 6px 0 8px; }

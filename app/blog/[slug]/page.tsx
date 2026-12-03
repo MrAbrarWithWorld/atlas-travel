@@ -75,6 +75,14 @@ function injectInlinePhotos(html: string, photos: string[] | null | undefined, a
   });
 }
 
+function metaDescription(raw: string | null | undefined): string {
+  const d = (raw ?? '').trim();
+  if (d.length <= 160) return d;
+  const cut = d.slice(0, 157);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…';
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -93,13 +101,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: post.title,
-    description: post.description,
+    description: metaDescription(post.description),
     alternates: {
       canonical: "https://getatlas.ca/blog/" + post.slug,
     },
     openGraph: {
       title: post.title,
-      description: post.description,
+      description: metaDescription(post.description),
       images: [{ url: post.cover_image_url, width: 1200, height: 630 }],
       type: "article",
       url: "https://getatlas.ca/blog/" + post.slug,
@@ -107,7 +115,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.description,
+      description: metaDescription(post.description),
       images: [post.cover_image_url],
     },
   };
