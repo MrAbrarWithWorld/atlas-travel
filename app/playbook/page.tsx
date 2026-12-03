@@ -6,7 +6,7 @@ import { BusinessFooter } from '../components/BusinessBlocks';
 import styles from '../business.module.css';
 
 export const metadata: Metadata = {
-  title: 'Free Playbook: 25 AI Prompts Every GTA Realtor Should Be Using | Atlas AI Technologies',
+  title: { absolute: 'Free Playbook: 25 AI Prompts Every GTA Realtor Should Be Using | Atlas AI Technologies' },
   description:
     'Free playbook for GTA realtors: 25 copy-paste AI prompts for speed-to-lead replies, follow-up sequences, listings and content. First 5 minutes decide the deal.',
   alternates: { canonical: '/playbook' },
