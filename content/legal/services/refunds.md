@@ -41,5 +41,8 @@ Duplicate or incorrect charges are **refunded in full** once confirmed. If you t
 - We reply within **2 business days**.
 - Approved refunds are sent to the **original payment method within 10 business days**.
 
-## 8. Changes to this policy
+## 8. Credit instead of a refund
+Wherever this policy gives you a refund, you may choose a **credit instead of a refund**. The credit is for the **full amount you paid** and can be used toward any future Atlas services. Credit is **valid for 12 months** from the date it is issued, **cannot be exchanged for cash**, and any unused credit expires at the end of those 12 months. Just tell us you would prefer credit when you contact us.
+
+## 9. Changes to this policy
 We may update this policy by posting a new version here with its effective date. Changes don't affect a signed agreement or statement of work unless we both agree in writing.
