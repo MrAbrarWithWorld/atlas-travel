@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { Check } from '@phosphor-icons/react/dist/ssr';
+import { ArrowsClockwise, CalendarCheck, Check, Lightning, Tray } from '@phosphor-icons/react/dist/ssr';
 import SiteNav from '../components/SiteNav';
 import styles from '../business.module.css';
 import { BusinessFooter, FinalCta } from '../components/BusinessBlocks';
@@ -45,6 +45,13 @@ const structuredData = [
   breadcrumbs('Services', '/services'),
 ];
 
+const LEAD_FLOW = [
+  { icon: Tray, title: 'New lead', caption: 'Form · phone · email' },
+  { icon: Lightning, title: 'Instant reply', caption: 'In your words' },
+  { icon: ArrowsClockwise, title: 'Follow-up', caption: 'Until they reply' },
+  { icon: CalendarCheck, title: 'Booked call', caption: 'You approve first' },
+];
+
 export default function ServicesPage() {
   return (
     <div className={`${styles.page} ${styles.fx}`}>
@@ -56,24 +63,76 @@ export default function ServicesPage() {
         <section className={`${styles.section} ${styles.pageHead}`} aria-labelledby="services-title">
           <div className={styles.wrap}>
             <div className={styles.headPlate}>
-              <span className={styles.eyebrow}>What we build</span>
-              <h1 id="services-title" className={`${styles.h2} ${styles.pageTitle}`}>{SERVICES_HEADING}</h1>
-              <p className={styles.lead}>{SERVICES_LEAD}</p>
-              <nav className={styles.svcJump} aria-label="Services on this page">
-                {SERVICES.map((service) => (
-                  <a key={service.slug} href={`#${service.slug}`}>{service.title}</a>
-                ))}
-              </nav>
+              <div className={styles.headGrid}>
+                <div className={styles.headMain}>
+                  <span className={styles.eyebrow}>What we build</span>
+                  <h1 id="services-title" className={`${styles.h2} ${styles.pageTitle}`}>{SERVICES_HEADING}</h1>
+                  <p className={styles.lead}>{SERVICES_LEAD}</p>
+                  <nav className={styles.svcJump} aria-label="Services on this page">
+                    {SERVICES.map((service) => (
+                      <a key={service.slug} href={`#${service.slug}`}>{service.title}</a>
+                    ))}
+                  </nav>
+                </div>
+                <aside className={`${styles.demo} ${styles.headDemo}`} data-glow="" aria-label="Example: how one enquiry flows through Atlas">
+                  <div className={styles.demoHead}>
+                    <span>Example · One enquiry</span>
+                    <span className={styles.live}>Running</span>
+                  </div>
+                  <ol className={styles.events}>
+                    <li className={styles.event}>
+                      <span className={styles.eventTag}>New</span>
+                      <div>
+                        <div className={styles.eventTitle}>Enquiry lands</div>
+                        <div className={styles.eventBody}>Form, phone or email — picked up the moment it arrives.</div>
+                      </div>
+                    </li>
+                    <li className={styles.event}>
+                      <span className={styles.eventTag}>Sent</span>
+                      <div>
+                        <div className={styles.eventTitle}>Reply sent in seconds</div>
+                        <div className={styles.eventBody}>In your words, with your booking link — no waiting until morning.</div>
+                      </div>
+                    </li>
+                    <li className={`${styles.event} ${styles.eventDone}`}>
+                      <span className={styles.eventTag}>Booked</span>
+                      <div>
+                        <div className={styles.eventTitle}>Call booked</div>
+                        <div className={styles.eventBody}>Follow-ups ran until they replied — and you approved the message first.</div>
+                      </div>
+                    </li>
+                  </ol>
+                  <div className={styles.demoFoot}>An illustration of the flow below — your wording, your rules.</div>
+                </aside>
+              </div>
             </div>
           </div>
         </section>
 
         <section className={styles.section} aria-label="How a lead flows through Atlas">
           <div className={styles.wrap}>
-            <figure className={styles.guideFigure} data-reveal="">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/illustrations/lead-flow.svg" alt="Diagram: a new lead gets an instant reply, follow-ups you approve, and a booked call" loading="lazy" />
-              <figcaption>One flow for every enquiry — form, phone or email — answered in seconds, followed up until they reply.</figcaption>
+            <figure className={styles.leadFlow} data-reveal="">
+              <h2 className={styles.leadFlowTitle}>Every lead, answered in seconds</h2>
+              <span className={styles.leadFlowRule} aria-hidden="true" />
+              <ol className={styles.leadFlowSteps}>
+                {LEAD_FLOW.map((step, i) => {
+                  const StepIcon = step.icon;
+                  return (
+                    <li key={step.title} className={styles.leadFlowStep}>
+                      <span className={styles.leadFlowNode}>
+                        <StepIcon size={38} weight="duotone" aria-hidden="true" />
+                        <span className={styles.leadFlowNum}>{String(i + 1).padStart(2, '0')}</span>
+                      </span>
+                      <span className={styles.leadFlowText}>
+                        <span className={styles.leadFlowName}>{step.title}</span>
+                        <span className={styles.leadFlowCap}>{step.caption}</span>
+                      </span>
+                      {i < LEAD_FLOW.length - 1 && <span className={styles.leadFlowArrow} aria-hidden="true" />}
+                    </li>
+                  );
+                })}
+              </ol>
+              <figcaption className={styles.leadFlowCaption}>One flow for every enquiry — form, phone or email — answered in seconds, followed up until they reply.</figcaption>
             </figure>
           </div>
         </section>

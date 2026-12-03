@@ -797,3 +797,98 @@ a.niche:hover { border-color: var(--gold); transform: translateY(-2px); }
 .guideFigure { margin: 8px 0 0; }
 .guideFigure img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .guideFigure figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--dim, #a09070); text-align: center; }
+
+/* /services polish (Dec 3 fix): two-column hero plate + premium lead-flow diagram.
+   Scoped to services-only classes so the shared .headPlate (contact/faq) is untouched. */
+.headGrid { display: grid; gap: 34px; }
+.headMain .lead { animation: fxRise .9s var(--ease) .14s both; }
+.headDemo { width: 100%; }
+.eventTag {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--gold-bright); padding-top: 3px; white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .headGrid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 52px; align-items: center; }
+}
+@media (max-width: 1023px) {
+  .headDemo { max-width: 620px; }
+}
+
+.leadFlow {
+  position: relative; isolation: isolate; overflow: hidden; margin: 0;
+  border-radius: 24px; border: 1px solid rgba(255, 236, 200, 0.10);
+  background: linear-gradient(180deg, rgba(255, 240, 210, 0.05), rgba(255, 240, 210, 0.015) 55%), #14120e;
+  padding: 46px 52px 38px;
+  box-shadow: inset 0 1px 0 rgba(255, 244, 222, 0.10), 0 30px 80px -50px rgba(0, 0, 0, 0.9);
+}
+.leadFlow::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 90% at 50% 0%, rgba(217, 168, 67, 0.14), transparent 70%),
+    radial-gradient(30% 60% at 6% 100%, rgba(217, 168, 67, 0.05), transparent 70%),
+    radial-gradient(30% 60% at 94% 100%, rgba(217, 168, 67, 0.05), transparent 70%);
+}
+.leadFlowTitle {
+  margin: 0; text-align: center; text-wrap: balance;
+  font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em;
+}
+.leadFlowRule {
+  display: block; width: 72px; height: 3px; border-radius: 3px; margin: 18px auto 0;
+  background: var(--gold-grad); box-shadow: 0 0 16px rgba(217, 168, 67, 0.55);
+}
+.leadFlowSteps {
+  list-style: none; margin: 42px 0 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+}
+.leadFlowSteps::before {
+  content: ''; position: absolute; top: 47px; left: 12.5%; right: 12.5%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(215, 167, 68, 0.18), rgba(215, 167, 68, 0.55) 50%, rgba(215, 167, 68, 0.18));
+}
+.leadFlowSteps::after {
+  content: ''; position: absolute; top: 46px; left: 12.5%; width: 36%; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold-bright), rgba(230, 184, 84, 0.15));
+  box-shadow: 0 0 16px rgba(217, 168, 67, 0.65);
+}
+.leadFlowStep { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.leadFlowNode {
+  position: relative; width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; color: #241a06; background: var(--gold-grad);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -12px 20px rgba(120, 77, 10, 0.35),
+    0 0 0 6px rgba(215, 167, 68, 0.10),
+    0 18px 34px -12px rgba(217, 168, 67, 0.45),
+    0 0 44px rgba(217, 168, 67, 0.28);
+}
+.leadFlowNum {
+  position: absolute; top: -7px; right: -9px; padding: 4px 8px; border-radius: 999px;
+  background: #14110d; color: var(--gold-bright); border: 1px solid rgba(232, 201, 116, 0.45);
+  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; line-height: 1;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.leadFlowText { display: flex; flex-direction: column; align-items: center; }
+.leadFlowName { margin-top: 18px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.leadFlowCap { margin-top: 5px; font-size: 13.5px; color: var(--dim); }
+.leadFlowArrow {
+  position: absolute; top: 41px; right: -18px; width: 13px; height: 13px;
+  border-top: 3px solid var(--gold-bright); border-right: 3px solid var(--gold-bright);
+  transform: rotate(45deg); filter: drop-shadow(0 0 6px rgba(217, 168, 67, 0.6));
+}
+.leadFlowCaption { margin: 38px 0 0; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--dim); }
+
+@media (max-width: 760px) {
+  .leadFlow { padding: 34px 22px 28px; border-radius: 20px; }
+  .leadFlowSteps { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 34px; }
+  .leadFlowSteps::before {
+    top: 10px; bottom: 10px; left: 41px; right: auto; width: 2px; height: auto;
+    background: linear-gradient(180deg, rgba(215, 167, 68, 0.18), rgba(215, 167, 68, 0.55) 50%, rgba(215, 167, 68, 0.18));
+  }
+  .leadFlowSteps::after { display: none; }
+  .leadFlowStep { flex-direction: row; align-items: center; text-align: left; gap: 18px; }
+  .leadFlowNode { width: 84px; height: 84px; }
+  .leadFlowNode svg { width: 33px; height: 33px; }
+  .leadFlowText { align-items: flex-start; }
+  .leadFlowName { margin-top: 0; }
+  .leadFlowArrow { top: auto; bottom: -23px; left: 35px; right: auto; transform: rotate(135deg); }
+  .leadFlowCaption { margin-top: 30px; }
+}
