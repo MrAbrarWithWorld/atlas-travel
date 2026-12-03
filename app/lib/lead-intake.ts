@@ -12,6 +12,7 @@ export const SERVICE_IDS = [
   'process-automation',
   'ai-product-integration',
   'ai-assistant',
+  'online-payment-setup',
   'not-sure',
 ] as const;
 
@@ -25,6 +26,7 @@ export const ADDED_SERVICE_IDS: ReadonlyArray<string> = [
   'client-intake',
   'reports-dashboards',
   'ai-assistant',
+  'online-payment-setup',
 ];
 
 export type ServiceId = (typeof SERVICE_IDS)[number];
@@ -44,6 +46,7 @@ export const SERVICE_OPTIONS: ReadonlyArray<{ value: ServiceId; label: string }>
   { value: 'process-automation', label: 'Business process automation' },
   { value: 'ai-product-integration', label: 'AI product & API integration' },
   { value: 'ai-assistant', label: 'Your own AI assistant' },
+  { value: 'online-payment-setup', label: 'Online payment setup' },
 ];
 
 export const TIMELINE_OPTIONS = [

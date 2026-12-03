@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     type: 'website',
     url: `${SITE}/services`,
     siteName: 'Atlas AI Technologies',
-    title: 'Eight ways we take work off your plate | Atlas AI Technologies',
+    title: 'Nine ways we take work off your plate | Atlas AI Technologies',
     description: 'Every system is built, tested and supported by us, and you approve anything that talks to your customers.',
-    images: [{ url: '/og-services.png', width: 1200, height: 630, alt: 'Atlas services: eight ways we take work off your plate' }],
+    images: [{ url: '/og-services.png', width: 1200, height: 630, alt: 'Atlas services: nine ways we take work off your plate' }],
   },
 };
 
@@ -150,6 +150,12 @@ export default function ServicesPage() {
                 <div className={styles.svcBody}>
                   <h2>{service.title}</h2>
                   <p>{service.text}</p>
+                  {service.price && (
+                    <div className={styles.svcWorks}>
+                      <h3 className={styles.svcLabel}>Fixed rate</h3>
+                      <p>{service.price} — a fixed rate, no quote needed.</p>
+                    </div>
+                  )}
                   <div className={styles.svcGetsWrap}>
                     <h3 className={styles.svcLabel}>What you get</h3>
                     <ul className={styles.svcGets}>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import SiteNav from '../components/SiteNav';
 import styles from '../business.module.css';
 import { BusinessFooter, PricingSection } from '../components/BusinessBlocks';
@@ -59,6 +60,23 @@ export default function PricingPage() {
       <SiteNav activePath="/pricing" ctaLabel="Free audit →" ctaHref={contactFor('free-audit')} />
       <main>
         <PricingSection asPage fx more={{ href: '/faq', label: 'More questions →' }} />
+        <section className={`${styles.section} ${styles.sectionTight}`} aria-labelledby="payment-addon-title">
+          <div className={styles.wrap}>
+            <div className={styles.card}>
+              <span className={styles.eyebrow}>Add-on · Any package</span>
+              <h3 id="payment-addon-title">Online Payment Setup — CAD 99 one-time</h3>
+              <p>
+                We set up card payments around your own Stripe account: payment links for what you sell, a pay page on
+                your website in your brand, and simple invoicing — so customers anywhere can pay you directly, with
+                the money landing in your own bank. A fixed rate of CAD 99 one-time, available with any package.{' '}
+                <Link href="/services#online-payment-setup">See what it covers →</Link>
+              </p>
+              <p className={styles.termsPolicy}>
+                <Link href={contactFor('online-payment-setup')}>Add it to my package →</Link>
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
       <BusinessFooter />
     </div>

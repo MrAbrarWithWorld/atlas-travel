@@ -1,4 +1,4 @@
-// The eight "What we build" services. Shared by the homepage grid and the /services page.
+// The nine "What we build" services. Shared by the homepage grid and the /services page.
 // Card copy is approved copy. "What you get" bullets may ONLY reuse text that already exists on
 // the site (pricing-card bullets, card text, FAQ answers); each one notes its source.
 // Never name internal tools, platforms, models or vendors here.
@@ -12,6 +12,7 @@ export type ServiceIconId =
   | 'process'
   | 'ai'
   | 'digital-base'
+  | 'payments'
   | 'assistant';
 
 // Tier wording is the brief's, split at its own punctuation: "<name> — <price> (<note>): <text>".
@@ -23,6 +24,7 @@ export type Service = {
   title: string;
   text: string;
   service: ServiceId; // contact form value preselected by the block's "Ask about this →"
+  price?: string; // fixed rate, shown on the /services card (fixed-price add-on services only)
   gets: string[]; // "What you get"
   howItStarts: boolean; // show the shared "How it starts" line
   tiers?: Tier[]; // "Three ways to start"
@@ -128,6 +130,23 @@ export const SERVICES: Service[] = [
     howItStarts: true,
   },
   {
+    slug: 'online-payment-setup',
+    icon: 'payments',
+    title: 'Online payment setup',
+    text: 'Take card payments through your own Stripe account, set up for you: payment links for what you sell, a pay page on your website in your brand, and simple invoicing. Your customers pay you directly — no shared bank details, no strange-looking links.',
+    service: 'online-payment-setup',
+    price: 'CAD 99 one-time',
+    gets: [
+      'Your own Stripe account, opened by you — payouts land in your own bank',
+      'Payment links for your products and services, ready to send or post',
+      'A pay page on your website, in your brand',
+      'Simple invoice setup for quotes, deposits and balances',
+      'Plain payment and refund wording for your site',
+      'We never touch your card or bank details, or your customers’ money',
+    ],
+    howItStarts: true,
+  },
+  {
     // Owner-approved copy (batch 3 brief), verbatim.
     slug: 'ai-assistant',
     icon: 'assistant',
@@ -166,6 +185,6 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const SERVICES_HEADING = 'Eight ways we take work off your plate.';
+export const SERVICES_HEADING = 'Nine ways we take work off your plate.';
 export const SERVICES_LEAD =
   'Most clients start with Lead Rescue, then add more as it pays off. Every system is built, tested and supported by us, and you approve anything that talks to your customers.';

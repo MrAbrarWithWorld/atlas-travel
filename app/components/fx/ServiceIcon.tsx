@@ -72,6 +72,15 @@ function Paths({ id }: { id: ServiceIconId }) {
           <circle className={A} cx="25" cy="21.2" r="1.1" />
         </>
       );
+    case 'payments':
+      return (
+        <>
+          <rect className={D} pathLength={1} x="3" y="7" width="26" height="18" rx="2.5" />
+          <path className={D} pathLength={1} d="M3 12.5h26" />
+          <path className={D} pathLength={1} d="M7 20h6.5" />
+          <path className={A} d="m19.8 21.4 2 2 3.4-3.5" fill="none" />
+        </>
+      );
     case 'digital-base':
       return (
         <>
