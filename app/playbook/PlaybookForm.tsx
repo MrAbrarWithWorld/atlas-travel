@@ -152,7 +152,7 @@ export default function PlaybookForm() {
         .pb-input:focus { border-color: #c9a96e !important; }
       `}</style>
       <h2 style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: 26, color: '#e8c994', margin: '0 0 8px' }}>Get the free playbook</h2>
-      <p style={{ color: '#a09070', fontSize: 13, lineHeight: 1.55, margin: '0 0 24px' }}>Tell us where to note your download — the PDF opens right after, no waiting for an email.</p>
+      <p style={{ color: '#a09070', fontSize: 13, lineHeight: 1.55, margin: '0 0 24px' }}>Enter your name and email — the PDF opens right after, no waiting.</p>
 
       <form onSubmit={handleSubmit} aria-busy={status === 'loading'} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div className="pb-row">
