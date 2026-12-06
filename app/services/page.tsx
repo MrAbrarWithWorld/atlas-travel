@@ -150,6 +150,7 @@ export default function ServicesPage() {
                 <div className={styles.svcBody}>
                   <h2>{service.title}</h2>
                   <p>{service.text}</p>
+                  {service.fact && <p className={styles.svcFact}>{service.fact}</p>}
                   {service.price && (
                     <div className={styles.svcWorks}>
                       <h3 className={styles.svcLabel}>Fixed rate</h3>

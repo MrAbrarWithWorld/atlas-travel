@@ -25,6 +25,7 @@ export type Service = {
   text: string;
   service: ServiceId; // contact form value preselected by the block's "Ask about this →"
   price?: string; // fixed rate, shown on the /services card (fixed-price add-on services only)
+  fact: string; // one plain factual line (what it is + public price) under the description on /services; wording/prices reused from /pricing and llms.txt only
   gets: string[]; // "What you get"
   howItStarts: boolean; // show the shared "How it starts" line
   tiers?: Tier[]; // "Three ways to start"
@@ -41,6 +42,7 @@ export const SERVICES: Service[] = [
     icon: 'lead-capture',
     title: 'Lead capture & instant reply',
     text: 'Missed-call text-back, web-form and Google enquiry replies, every lead saved in one CRM.',
+    fact: 'Lead Rescue: $99 setup + $29/month, first month free — missed-call text-back and instant replies, with every lead saved in one CRM.',
     service: 'crm-lead-capture',
     gets: [
       'Missed-call text-back or web-form instant reply', // Lead Rescue card
@@ -56,6 +58,7 @@ export const SERVICES: Service[] = [
     icon: 'follow-ups',
     title: 'Follow-ups & email automation',
     text: 'Quote follow-ups, reminders and review requests, drafted by AI and sent after your OK.',
+    fact: 'Follow-Up System: $299 setup + $59/month — AI-drafted follow-ups, reminders and review requests, sent only after your approval.',
     service: 'email-report-automation',
     gets: [
       'AI-drafted follow-ups you approve with one tap', // Follow-Up System card
@@ -70,6 +73,7 @@ export const SERVICES: Service[] = [
     icon: 'client-intake',
     title: 'Client intake & portals',
     text: 'Intake forms, document checklists and simple client portals that fill your records for you.',
+    fact: 'Client intake & portals: a Custom Automation project, from $500 with a fixed written quote first — intake forms, document checklists and client portals.',
     service: 'client-intake',
     gets: [
       'Client intake portals and document checklists', // Custom Automation card
@@ -82,6 +86,7 @@ export const SERVICES: Service[] = [
     icon: 'reports',
     title: 'Reports & dashboards',
     text: 'A weekly view of leads, jobs and revenue, built from the tools you already use.',
+    fact: 'Reports & dashboards: a Custom Automation project, from $500 with a fixed written quote first — a weekly view of leads, jobs and revenue from your own data.',
     service: 'reports-dashboards',
     gets: [
       'Reports and dashboards from your own data', // Custom Automation card
@@ -94,6 +99,7 @@ export const SERVICES: Service[] = [
     icon: 'process',
     title: 'Business process automation',
     text: 'Connect your apps so data moves on its own: no copy-paste between email, sheets and CRM.',
+    fact: 'Business process automation: a Custom Automation project, from $500 with a fixed written quote first — your email, sheets and CRM connected so data moves on its own.',
     service: 'process-automation',
     gets: [
       'Connections between the tools you already use', // Custom Automation card
@@ -106,6 +112,7 @@ export const SERVICES: Service[] = [
     icon: 'ai',
     title: 'AI assistants & integrations',
     text: 'AI that drafts, sorts and summarizes inside your workflow, always with a human in control.',
+    fact: 'AI assistants & integrations: AI drafting, sorting and summarizing inside your existing workflow — your data stays in your own accounts, and a human approves anything important.',
     service: 'ai-product-integration',
     gets: [
       'AI-drafted follow-ups you approve with one tap', // Follow-Up System card
@@ -120,6 +127,7 @@ export const SERVICES: Service[] = [
     icon: 'digital-base',
     title: 'Digital base setup',
     text: 'Your website, profiles and listings finished and connected: every page completed, Google and social profiles fixed, listings where your buyers look, and one tracker for every enquiry.',
+    fact: 'Digital base setup: from CAD 1,500 with a fixed written quote first — your website, Google and social profiles and listings finished and connected.',
     service: 'digital-base-setup',
     gets: [
       'Website completion: every empty page filled, forms working, no dead links', // Digital Base Setup card
@@ -134,6 +142,7 @@ export const SERVICES: Service[] = [
     icon: 'payments',
     title: 'Online payment setup',
     text: 'Take card payments through your own Stripe account, set up for you: payment links for what you sell, a pay page on your website in your brand, and simple invoicing. Your customers pay you directly — no shared bank details, no strange-looking links.',
+    fact: 'Online payment setup: CAD 99 one-time, a fixed rate — card payments through your own Stripe account, with payment links, a branded pay page and simple invoicing.',
     service: 'online-payment-setup',
     price: 'CAD 99 one-time',
     gets: [
@@ -152,6 +161,7 @@ export const SERVICES: Service[] = [
     icon: 'assistant',
     title: 'Your own AI assistant',
     text: 'A private AI assistant set up for you on your own server: it organises your day, drafts, researches and handles routine work — your data stays on your machine, under your control.',
+    fact: 'Your own AI assistant: a private AI assistant set up on your own server — Pilot from CAD 249, Standard from CAD 499, Business from CAD 999, each with a fixed written quote first.',
     service: 'ai-assistant',
     gets: [
       'Your assistant installed on a private server (VPS) — bring your own, or we set one up for you',
