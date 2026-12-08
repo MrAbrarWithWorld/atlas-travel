@@ -10,10 +10,10 @@
 // ============================================================================
 
 export const PAY_LINKS = {
-  pilot249: 'PAYLINK-PILOT-249',
-  standard499: 'PAYLINK-STANDARD-499',
-  business999: 'PAYLINK-BUSINESS-999',
-  custom: 'PAYLINK-CUSTOM-AMOUNT',
+  pilot249: 'https://buy.stripe.com/00w28q79F41wdhoaCogEg05',
+  standard499: 'https://buy.stripe.com/cNifZgdy3gOi4KSeSEgEg06',
+  business999: 'https://buy.stripe.com/14A8wO9hN41w1yG4e0gEg07',
+  custom: 'https://buy.stripe.com/5kQeVc3XtapU6T06m8gEg08',
 } as const;
 
 export type PayLinkKey = keyof typeof PAY_LINKS;
